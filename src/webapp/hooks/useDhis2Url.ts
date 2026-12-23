@@ -2,6 +2,7 @@ import { useAppContext } from "../contexts/app-context";
 import { PluginVisualization } from "../../domain/entities/PluginVisualization";
 import { LegacyReportType } from "../../domain/entities/Dashboard";
 import { findAppByVisualization } from "../../domain/entities/App";
+import { getLegacyPluginVersion } from "../utils/legacyPluginVersion";
 import React from "react";
 
 /**
@@ -53,6 +54,6 @@ export function useLegacyVisualizationScriptUrl(reportType: LegacyReportType | n
     if (!reportType) {
         return null;
     }
-    const pluginFileName = `${pluginVersion}/${getPluginName(reportType)}.min.js`;
+    const pluginFileName = `${getLegacyPluginVersion(pluginVersion)}/${getPluginName(reportType)}.min.js`;
     return pluginFileName;
 }
